@@ -264,8 +264,139 @@ section[id]{scroll-margin-top:110px}
  99%{left:20%;top:0%;opacity:0}
  100%{left:20%;top:0%;opacity:1}
 }
+@keyframes portfolio-semicircle-continuous{
+ 0%{left:20%;top:0%;opacity:1}
+ 2.5%{left:23.48%;top:.14%}
+ 5%{left:26.93%;top:.54%}
+ 7.5%{left:30.34%;top:1.22%}
+ 10%{left:33.69%;top:2.15%}
+ 12.5%{left:36.95%;top:3.35%}
+ 15%{left:40.11%;top:4.8%}
+ 17.5%{left:43.15%;top:6.48%}
+ 20%{left:46.04%;top:8.4%}
+ 22.5%{left:48.77%;top:10.54%}
+ 25%{left:51.32%;top:12.89%}
+ 27.5%{left:53.69%;top:15.42%}
+ 30%{left:55.84%;top:18.14%}
+ 32.5%{left:57.77%;top:21.01%}
+ 35%{left:59.47%;top:24.02%}
+ 37.5%{left:60.93%;top:27.16%}
+ 40%{left:62.13%;top:30.4%}
+ 42.5%{left:63.08%;top:33.73%}
+ 45%{left:63.75%;top:37.12%}
+ 47.5%{left:64.16%;top:40.55%}
+ 50%{left:64.3%;top:44%}
+ 52.5%{left:64.16%;top:47.45%}
+ 55%{left:63.75%;top:50.88%}
+ 57.5%{left:63.08%;top:54.27%}
+ 60%{left:62.13%;top:57.6%}
+ 62.5%{left:60.93%;top:60.84%}
+ 65%{left:59.47%;top:63.98%}
+ 67.5%{left:57.77%;top:66.99%}
+ 70%{left:55.84%;top:69.86%}
+ 72.5%{left:53.69%;top:72.58%}
+ 75%{left:51.32%;top:75.11%}
+ 77.5%{left:48.77%;top:77.46%}
+ 80%{left:46.04%;top:79.6%}
+ 82.5%{left:43.15%;top:81.52%}
+ 85%{left:40.11%;top:83.2%}
+ 87.5%{left:36.95%;top:84.65%}
+ 90%{left:33.69%;top:85.85%}
+ 92.5%{left:30.34%;top:86.78%}
+ 95%{left:26.93%;top:87.46%}
+ 97.5%{left:23.48%;top:87.86%}
+ 100%{left:20%;top:88%;opacity:1}
+}
 @media(prefers-reduced-motion:reduce){.hero .portfolio-fan{animation:none!important;transform:none!important}.portfolio-fan .portfolio-card{animation:none!important;transform:none!important}.portfolio-set[aria-hidden="true"]{transform:none!important}}
 @media(prefers-reduced-motion:reduce) and (min-width:1200px){.hero .portfolio-set{animation:none!important;transform:none!important}.hero .portfolio-fan .portfolio-card{animation:none!important;transform:translate(-50%,-50%)!important;rotate:0deg!important}}
+@media(max-width:900px){
+ .hero#hero{display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;height:100svh!important;min-height:680px!important;padding:148px 0 36px!important;overflow:hidden}
+ .hero .portfolio-fan.ready{animation:none!important;transform:none!important}
+ .hero .hero-content{position:relative;z-index:4;width:45vw!important;flex:0 0 45vw;margin:0 0 0 24px!important;padding:0!important;transform:none!important}
+ .hero .eyebrow{font-size:clamp(8px,1.5vw,12px);letter-spacing:.13em;line-height:1.4;margin-bottom:12px}
+ .hero h1{font-size:clamp(30px,5.2vw,48px)!important;line-height:1.04!important;letter-spacing:-.05em;margin:0 0 16px!important}
+ .hero h1 .ln{padding-bottom:.02em}
+ .hero-copy{font-size:clamp(11px,1.7vw,15px)!important;line-height:1.5!important;margin:0 0 20px!important}
+ .hero .btn-w{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:8px!important;width:100%!important}
+ .hero .btn-w .btn{flex:1 1 0;min-width:0;display:flex;justify-content:center;white-space:nowrap;padding:10px 8px;font-size:clamp(8px,1.3vw,12px);gap:4px}
+ .hero .showcase{position:absolute!important;top:120px!important;right:auto!important;bottom:36px!important;left:43vw!important;width:65vw!important;height:auto!important;min-height:0!important;flex:none!important;margin:0!important;align-self:auto!important;transform:none!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 4%,#000 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 4%,#000 100%)!important}
+ .hero .portfolio-fan{inset:0!important;width:100%!important;height:100%!important;display:block!important;overflow:hidden!important;mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.03) 20%,rgba(0,0,0,.35) 29%,#000 42%)!important;-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.03) 20%,rgba(0,0,0,.35) 29%,#000 42%)!important}
+ .portfolio-set{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;transform:none!important}
+ .portfolio-set[aria-hidden="true"]{display:block!important}
+ .hero .portfolio-card{position:absolute!important;width:clamp(112px,23vw,180px)!important;margin:0!important;transform:translate(-50%,-50%)!important;rotate:0deg;opacity:1;z-index:1}
+ .hero .portfolio-fan.ready .portfolio-card{animation:portfolio-semicircle 80s linear var(--dial-delay,0s) infinite;will-change:left,top,opacity}
+ .strata-band{margin-top:-48px!important}
+ .portfolio-set .portfolio-card:nth-child(1){--dial-delay:0s}
+ .portfolio-set .portfolio-card:nth-child(2){--dial-delay:-4s}
+ .portfolio-set .portfolio-card:nth-child(3){--dial-delay:-8s}
+ .portfolio-set .portfolio-card:nth-child(4){--dial-delay:-12s}
+ .portfolio-set .portfolio-card:nth-child(5){--dial-delay:-16s}
+ .portfolio-set .portfolio-card:nth-child(6){--dial-delay:-20s}
+ .portfolio-set .portfolio-card:nth-child(7){--dial-delay:-24s}
+ .portfolio-set .portfolio-card:nth-child(8){--dial-delay:-28s}
+ .portfolio-set .portfolio-card:nth-child(9){--dial-delay:-32s}
+ .portfolio-set .portfolio-card:nth-child(10){--dial-delay:-36s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(1){--dial-delay:-40s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(2){--dial-delay:-44s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(3){--dial-delay:-48s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(4){--dial-delay:-52s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(5){--dial-delay:-56s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(6){--dial-delay:-60s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(7){--dial-delay:-64s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(8){--dial-delay:-68s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(9){--dial-delay:-72s}
+ .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(10){--dial-delay:-76s}
+}
+@media(max-width:600px){
+ .hero#hero{height:auto!important;min-height:0!important;padding:148px 0 92px!important}
+ .hero .hero-content{width:52vw!important;flex-basis:52vw;margin-left:16px!important}
+ .hero .eyebrow{font-size:clamp(7px,2.1vw,8.5px);letter-spacing:.1em;line-height:1.35;margin-bottom:20px}
+ .hero h1{font-size:clamp(22px,6.8vw,27px)!important;line-height:1.04!important;margin-bottom:32px!important}
+ .hero-copy{font-size:clamp(9px,2.7vw,10.5px)!important;line-height:1.8!important;margin-bottom:45px!important}
+ .hero .btn-w{gap:4px!important}
+ .hero .btn-w .btn{padding:8px 4px;font-size:clamp(6.6px,1.9vw,7.8px);gap:2px;letter-spacing:-.02em}
+ .hero .showcase{top:115px!important;bottom:54px!important;left:55vw!important;width:45vw!important;overflow:hidden!important;border-radius:0!important;mask-image:none!important;-webkit-mask-image:none!important}
+ .hero .portfolio-fan{overflow:visible!important;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 8%,#000 23%)!important;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 8%,#000 23%)!important}
+ .hero .portfolio-set{transform-origin:20% 44%}
+ .hero .portfolio-set[aria-hidden="true"]{display:none!important}
+ .hero .portfolio-fan.ready .portfolio-card{animation:portfolio-semicircle-continuous 70s linear var(--dial-delay,0s) infinite;will-change:left,top,opacity}
+ .portfolio-set .portfolio-card:nth-child(1){--dial-delay:0s}
+ .portfolio-set .portfolio-card:nth-child(2){--dial-delay:-7s}
+ .portfolio-set .portfolio-card:nth-child(3){--dial-delay:-14s}
+ .portfolio-set .portfolio-card:nth-child(4){--dial-delay:-21s}
+ .portfolio-set .portfolio-card:nth-child(5){--dial-delay:-28s}
+ .portfolio-set .portfolio-card:nth-child(6){--dial-delay:-35s}
+ .portfolio-set .portfolio-card:nth-child(7){--dial-delay:-42s}
+ .portfolio-set .portfolio-card:nth-child(8){--dial-delay:-49s}
+ .portfolio-set .portfolio-card:nth-child(9){--dial-delay:-56s}
+ .portfolio-set .portfolio-card:nth-child(10){--dial-delay:-63s}
+ .hero .portfolio-card{width:clamp(78px,25vw,100px)!important}
+ .hero .showcase::before{width:clamp(10px,4vw,18px)}
+ .strata-band{margin-top:-119px!important}
+ .strata-band svg{height:223px!important}
+ .mq{padding-top:12px!important}
+ .strata-band .sl:nth-child(1){translate:0 100px}
+ .strata-band .sl:nth-child(2){translate:0 94px}
+ .strata-band .sl:nth-child(3){translate:0 89px}
+ .strata-band .sl:nth-child(4){translate:0 83px}
+ .strata-band .sl:nth-child(5){translate:0 76px}
+ .strata-band .sl:nth-child(6){translate:0 70px}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){
+ .hero .portfolio-set[aria-hidden="true"]{display:none!important}
+ .hero .portfolio-set{animation:none!important;rotate:0deg!important}
+ .hero .portfolio-fan .portfolio-card{animation:none!important;transform:translate(-50%,-50%)!important;opacity:1!important}
+ .portfolio-set .portfolio-card:nth-child(1){left:26.9%!important;top:6.2%!important}
+ .portfolio-set .portfolio-card:nth-child(2){left:40%!important;top:9.9%!important}
+ .portfolio-set .portfolio-card:nth-child(3){left:51.1%!important;top:16%!important}
+ .portfolio-set .portfolio-card:nth-child(4){left:59.2%!important;top:26.6%!important}
+ .portfolio-set .portfolio-card:nth-child(5){left:63.6%!important;top:38%!important}
+ .portfolio-set .portfolio-card:nth-child(6){left:63.6%!important;top:50%!important}
+ .portfolio-set .portfolio-card:nth-child(7){left:59.2%!important;top:61.4%!important}
+ .portfolio-set .portfolio-card:nth-child(8){left:51.1%!important;top:71%!important}
+ .portfolio-set .portfolio-card:nth-child(9){left:40%!important;top:78.1%!important}
+ .portfolio-set .portfolio-card:nth-child(10){left:26.9%!important;top:88%!important}
+}
 </style>
 </head>
 <body>
