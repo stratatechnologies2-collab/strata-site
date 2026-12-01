@@ -416,16 +416,16 @@ section[id]{scroll-margin-top:110px}
  .hero .portfolio-set[aria-hidden="true"]{display:block!important}
  .hero .portfolio-card{position:absolute!important;left:50%!important;top:50%!important;display:block!important;width:clamp(72px,16vw,123px)!important;aspect-ratio:1.65!important;margin:0!important;border-radius:14px!important;box-shadow:0 20px 42px #1011144a,0 5px 16px #10111435!important;transform:translate(-50%,-50%) rotate(var(--ring-angle)) translateY(calc(0px - var(--ring-radius)))!important;transform-origin:center!important;animation:none!important;opacity:1!important;will-change:auto}
  .hero .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(n+8){display:none!important}
- .portfolio-set .portfolio-card:nth-child(1){--ring-angle:-70deg}
- .portfolio-set .portfolio-card:nth-child(2){--ring-angle:-46.6667deg}
- .portfolio-set .portfolio-card:nth-child(3){--ring-angle:-23.3333deg}
- .portfolio-set .portfolio-card:nth-child(4){--ring-angle:0deg}
- .portfolio-set .portfolio-card:nth-child(5){--ring-angle:23.3333deg}
- .portfolio-set .portfolio-card:nth-child(6){--ring-angle:46.6667deg}
- .portfolio-set .portfolio-card:nth-child(7){--ring-angle:70deg}
- .portfolio-set .portfolio-card:nth-child(8){--ring-angle:90deg}
- .portfolio-set .portfolio-card:nth-child(9){--ring-angle:110deg}
- .portfolio-set .portfolio-card:nth-child(10){--ring-angle:130deg}
+ .portfolio-set .portfolio-card:nth-child(1){--ring-angle:-80deg}
+ .portfolio-set .portfolio-card:nth-child(2){--ring-angle:-62.2222deg}
+ .portfolio-set .portfolio-card:nth-child(3){--ring-angle:-44.4444deg}
+ .portfolio-set .portfolio-card:nth-child(4){--ring-angle:-26.6667deg}
+ .portfolio-set .portfolio-card:nth-child(5){--ring-angle:-8.8889deg}
+ .portfolio-set .portfolio-card:nth-child(6){--ring-angle:8.8889deg}
+ .portfolio-set .portfolio-card:nth-child(7){--ring-angle:26.6667deg}
+ .portfolio-set .portfolio-card:nth-child(8){--ring-angle:44.4444deg}
+ .portfolio-set .portfolio-card:nth-child(9){--ring-angle:62.2222deg}
+ .portfolio-set .portfolio-card:nth-child(10){--ring-angle:80deg}
  .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(1){--ring-angle:150deg}
  .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(2){--ring-angle:170deg}
  .portfolio-set[aria-hidden="true"] .portfolio-card:nth-child(3){--ring-angle:190deg}
@@ -523,6 +523,10 @@ section[id]{scroll-margin-top:110px}
 (function(){
 var d=document,$=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){return[].slice.call((c||d).querySelectorAll(s))};
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* Hero card page-load slowdown: tweak these values without changing the card layout or angles. */
+var START_SPEED=100;
+var DURATION=2800;
+var easeOutCubic=function(t){return 1-Math.pow(1-t,3)};
 $('#yr').textContent=new Date().getFullYear();
 /* split words */
 $$('.sw').forEach(function(el){var i=0;(function w(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))f.appendChild(d.createTextNode(' '));else{var s=d.createElement('span');s.className='wd';s.style.setProperty('--i',i++);s.textContent=t;f.appendChild(s)}});n.replaceChild(f,c)}else if(c.nodeType===1)w(c)})})(el)});
@@ -544,18 +548,28 @@ addEventListener('scroll',onS,{passive:true});onS();
 var fanSet=$('.portfolio-set'),fanTrack=$('.portfolio-fan');
 if(fanSet&&fanTrack){var repeatedSet=fanSet.cloneNode(true);repeatedSet.setAttribute('aria-hidden','true');fanTrack.appendChild(repeatedSet);fanTrack.classList.add('ready')}
 /* The 40% travel window keeps the 80s cycle while spacing cards ~10% farther apart on a 150° arc. */
-var desktopFanCards=fanTrack?$$('.portfolio-card',fanTrack):[],desktopFanFrame=0,desktopFanStarted=performance.now(),desktopFanLoop=80000,desktopFanTravelFraction=.4,desktopFanHalfArc=75,desktopFanTangent=.35;
+/* Desktop arch geometry: tune these without changing card size, images, or intro speed. */
+var DESKTOP_ARCH_CENTER_X=.10;
+var DESKTOP_ARCH_CENTER_Y=.44;
+var DESKTOP_ARCH_RADIUS_SCALE=.84;
+var DESKTOP_ARCH_HALF_HEIGHT=.42;
+var DESKTOP_ARCH_START_ANGLE=-90;
+var DESKTOP_ARCH_END_ANGLE=90;
+var DESKTOP_CARD_TANGENT_SCALE=.35;
+var desktopFanCards=fanTrack?$$('.portfolio-card',fanTrack):[],desktopFanFrame=0,desktopFanStarted=performance.now(),desktopFanLoop=80000,desktopFanTravelFraction=.4;
+var desktopFanSpeed=1,desktopFanExtraPhase=0,desktopFanIntroLast=0;
 function clearDesktopFan(){desktopFanCards.forEach(function(card){card.style.removeProperty('left');card.style.removeProperty('top');card.style.removeProperty('transform');card.style.removeProperty('opacity')})}
 function animateDesktopFan(now){
  desktopFanFrame=0;
  if(!fanTrack||innerWidth<1200||rm){clearDesktopFan();return}
- var bounds=fanTrack.getBoundingClientRect(),radius=Math.max(0,Math.min(bounds.height*.42,bounds.width*.84-155)),centerX=bounds.width*.16,centerY=bounds.height*.44;
+ var bounds=fanTrack.getBoundingClientRect(),horizontalRadius=Math.max(0,bounds.width*DESKTOP_ARCH_RADIUS_SCALE-155),verticalRadius=Math.max(0,bounds.height*DESKTOP_ARCH_HALF_HEIGHT),centerX=bounds.width*DESKTOP_ARCH_CENTER_X,centerY=bounds.height*DESKTOP_ARCH_CENTER_Y;
  if(!bounds.width||!bounds.height){desktopFanFrame=requestAnimationFrame(animateDesktopFan);return}
  desktopFanCards.forEach(function(card,index){
-  var phase=(((now-desktopFanStarted)/desktopFanLoop)+(index/20))%1,active=phase<=desktopFanTravelFraction,progress=active?phase/desktopFanTravelFraction:0,angle=(-desktopFanHalfArc+progress*desktopFanHalfArc*2)*Math.PI/180,fade=active?Math.min(progress/.08,(1-progress)/.08,1):0;
+  var normalPhase=(now-desktopFanStarted)/desktopFanLoop;
+  var phase=((normalPhase+desktopFanExtraPhase)+(index/20))%1,active=phase<=desktopFanTravelFraction,progress=active?phase/desktopFanTravelFraction:0,angle=(DESKTOP_ARCH_START_ANGLE+(DESKTOP_ARCH_END_ANGLE-DESKTOP_ARCH_START_ANGLE)*progress)*Math.PI/180,fade=active?Math.min(progress/.08,(1-progress)/.08,1):0;
   if(progress>.995)fade=0;
-  if(!active)angle=-desktopFanHalfArc*Math.PI/180;
-  var x=centerX+radius*Math.cos(angle)-bounds.width/2,y=centerY+radius*Math.sin(angle)-bounds.height/2,rotation=(angle+Math.PI/2)*desktopFanTangent*180/Math.PI,scale=.86+.14*fade;
+  if(!active)angle=DESKTOP_ARCH_START_ANGLE*Math.PI/180;
+  var x=centerX+horizontalRadius*Math.cos(angle)-bounds.width/2,y=centerY+verticalRadius*Math.sin(angle)-bounds.height/2,rotation=angle*DESKTOP_CARD_TANGENT_SCALE*180/Math.PI,scale=.86+.14*fade;
   card.style.left='50%';card.style.top='50%';card.style.opacity=fade;
   card.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) rotate('+rotation+'deg) scale('+scale+')';
  });
@@ -564,6 +578,40 @@ function animateDesktopFan(now){
 function syncDesktopFan(){if(!fanTrack)return;if(innerWidth>=1200&&!rm){if(!desktopFanFrame)desktopFanFrame=requestAnimationFrame(animateDesktopFan)}else{if(desktopFanFrame)cancelAnimationFrame(desktopFanFrame);desktopFanFrame=0;clearDesktopFan()}}
 if(fanTrack)addEventListener('resize',syncDesktopFan,{passive:true});
 syncDesktopFan();
+/* Page-load intro: rapidly advance the existing fan, then ease back to its normal 80s cycle. */
+addEventListener('load',function(){
+ if(rm)return;
+ var targets=$$('.hero .portfolio-set, .hero .portfolio-card');
+ var anims=[];
+ targets.forEach(function(el){el.getAnimations().forEach(function(animation){anims.push(animation)})});
+ var introStart=performance.now();
+ desktopFanSpeed=START_SPEED;
+ desktopFanIntroLast=introStart;
+
+ function settle(now){
+  var elapsed=Math.min((now-introStart)/DURATION,1);
+  var speed=START_SPEED-(START_SPEED-1)*easeOutCubic(elapsed);
+  var frameDelta=Math.max(0,now-desktopFanIntroLast);
+  desktopFanIntroLast=now;
+
+  /* Desktop: add only the extra rotation; normal elapsed phase remains continuous. */
+  if(innerWidth>=1200){
+   desktopFanSpeed=speed;
+   desktopFanExtraPhase+=(frameDelta/desktopFanLoop)*(speed-1);
+  }
+
+  /* Mobile/tablet: CSS keyframes expose real Web Animations that can share the same slowdown. */
+  anims.forEach(function(animation){animation.playbackRate=speed});
+
+  if(elapsed<1){
+   requestAnimationFrame(settle);
+  }else{
+   desktopFanSpeed=1;
+   anims.forEach(function(animation){animation.playbackRate=1});
+  }
+ }
+ requestAnimationFrame(settle);
+},{once:true});
 var cur=$('#cur'),cx=0,cy=0,px=0,py=0;
 if(fine&&!rm){cur.classList.add('on');d.documentElement.classList.add('cc');addEventListener('mousemove',function(e){px=e.clientX;py=e.clientY;if(!cur.classList.contains('m')){cx=px;cy=py;cur.classList.add('m')}},{passive:true})}
 function loop(){cx+=(px-cx)*.4;cy+=(py-cy)*.4;cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';requestAnimationFrame(loop)}
