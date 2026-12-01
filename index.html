@@ -460,6 +460,22 @@ section[id]{scroll-margin-top:110px}
  .hero .portfolio-set:not([aria-hidden="true"]) .portfolio-card:nth-child(n+8){display:none!important}
  .hero .portfolio-set .portfolio-card{animation:none!important;opacity:1!important;transform:translate(-50%,-50%) rotate(var(--ring-angle)) translateY(calc(0px - var(--ring-radius)))!important}
 }
+@media(min-width:1200px){
+ .hero .showcase{mask-image:none;-webkit-mask-image:none}
+ .hero .portfolio-fan{
+  right:calc(var(--fan-right,-32px) + 25px);
+  mask-image:linear-gradient(to bottom,transparent 3%,#000 21%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 14%,rgba(0,0,0,.05) 19%,rgba(0,0,0,.32) 27%,#000 39%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 3%,#000 21%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 14%,rgba(0,0,0,.05) 19%,rgba(0,0,0,.32) 27%,#000 39%);
+  mask-composite:intersect;
+  -webkit-mask-composite:source-in
+ }
+ .hero .portfolio-fan.ready .portfolio-card{animation:none;transition:none!important;will-change:transform,opacity}
+ .hero .portfolio-card{transform:translate(-50%,-50%) scale(.86);scale:1;translate:0 0}
+ .hero .portfolio-card:hover{filter:brightness(1.04);scale:1;translate:0 0;box-shadow:0 32px 68px #10111450,0 10px 24px #10111430;z-index:20}
+}
+@media(min-width:1200px) and (prefers-reduced-motion:reduce){
+ .hero .portfolio-fan .portfolio-card{will-change:auto!important}
+}
 </style>
 </head>
 <body>
@@ -527,8 +543,27 @@ addEventListener('scroll',onS,{passive:true});onS();
 /* seamless portfolio loop + cursor */
 var fanSet=$('.portfolio-set'),fanTrack=$('.portfolio-fan');
 if(fanSet&&fanTrack){var repeatedSet=fanSet.cloneNode(true);repeatedSet.setAttribute('aria-hidden','true');fanTrack.appendChild(repeatedSet);fanTrack.classList.add('ready')}
-function alignFanStart(){var processLink=$('header .links a[href="#process"]'),contactLink=$('header .links a[href="#contact"]'),showcase=$('.hero .showcase');if(!fanTrack||!processLink||!contactLink||!showcase)return;if(innerWidth<1200){fanTrack.style.removeProperty('--fan-width');fanTrack.style.removeProperty('--fan-right');return}var processRange=d.createRange(),contactRange=d.createRange();processRange.selectNodeContents(processLink);contactRange.selectNodeContents(contactLink);var target=(processRange.getBoundingClientRect().right+contactRange.getBoundingClientRect().left)/2,showcaseRect=showcase.getBoundingClientRect(),baseWidth=Math.max(520,Math.min(innerWidth*.42,600)),baseLeft=showcaseRect.right+32-baseWidth,baseBulge=baseLeft+baseWidth*.643,fanWidth=(baseBulge-target)/.443,fanLeft=target-fanWidth*.2;fanTrack.style.setProperty('--fan-width',fanWidth+'px');fanTrack.style.setProperty('--fan-right',(showcaseRect.right-fanLeft-fanWidth)+'px')}
-if(fanTrack){alignFanStart();addEventListener('resize',alignFanStart,{passive:true});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(alignFanStart);if(window.ResizeObserver){var fanAlignmentObserver=new ResizeObserver(alignFanStart);fanAlignmentObserver.observe($('header .links a[href="#process"]'));fanAlignmentObserver.observe($('header .links a[href="#contact"]'))}}
+/* The 40% travel window keeps the 80s cycle while spacing cards ~10% farther apart on a 150° arc. */
+var desktopFanCards=fanTrack?$$('.portfolio-card',fanTrack):[],desktopFanFrame=0,desktopFanStarted=performance.now(),desktopFanLoop=80000,desktopFanTravelFraction=.4,desktopFanHalfArc=75,desktopFanTangent=.35;
+function clearDesktopFan(){desktopFanCards.forEach(function(card){card.style.removeProperty('left');card.style.removeProperty('top');card.style.removeProperty('transform');card.style.removeProperty('opacity')})}
+function animateDesktopFan(now){
+ desktopFanFrame=0;
+ if(!fanTrack||innerWidth<1200||rm){clearDesktopFan();return}
+ var bounds=fanTrack.getBoundingClientRect(),radius=Math.max(0,Math.min(bounds.height*.42,bounds.width*.84-155)),centerX=bounds.width*.16,centerY=bounds.height*.44;
+ if(!bounds.width||!bounds.height){desktopFanFrame=requestAnimationFrame(animateDesktopFan);return}
+ desktopFanCards.forEach(function(card,index){
+  var phase=(((now-desktopFanStarted)/desktopFanLoop)+(index/20))%1,active=phase<=desktopFanTravelFraction,progress=active?phase/desktopFanTravelFraction:0,angle=(-desktopFanHalfArc+progress*desktopFanHalfArc*2)*Math.PI/180,fade=active?Math.min(progress/.08,(1-progress)/.08,1):0;
+  if(progress>.995)fade=0;
+  if(!active)angle=-desktopFanHalfArc*Math.PI/180;
+  var x=centerX+radius*Math.cos(angle)-bounds.width/2,y=centerY+radius*Math.sin(angle)-bounds.height/2,rotation=(angle+Math.PI/2)*desktopFanTangent*180/Math.PI,scale=.86+.14*fade;
+  card.style.left='50%';card.style.top='50%';card.style.opacity=fade;
+  card.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) rotate('+rotation+'deg) scale('+scale+')';
+ });
+ desktopFanFrame=requestAnimationFrame(animateDesktopFan)
+}
+function syncDesktopFan(){if(!fanTrack)return;if(innerWidth>=1200&&!rm){if(!desktopFanFrame)desktopFanFrame=requestAnimationFrame(animateDesktopFan)}else{if(desktopFanFrame)cancelAnimationFrame(desktopFanFrame);desktopFanFrame=0;clearDesktopFan()}}
+if(fanTrack)addEventListener('resize',syncDesktopFan,{passive:true});
+syncDesktopFan();
 var cur=$('#cur'),cx=0,cy=0,px=0,py=0;
 if(fine&&!rm){cur.classList.add('on');d.documentElement.classList.add('cc');addEventListener('mousemove',function(e){px=e.clientX;py=e.clientY;if(!cur.classList.contains('m')){cx=px;cy=py;cur.classList.add('m')}},{passive:true})}
 function loop(){cx+=(px-cx)*.4;cy+=(py-cy)*.4;cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';requestAnimationFrame(loop)}
