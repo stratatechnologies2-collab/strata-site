@@ -4,9 +4,10 @@ Static website for Strata Technologies.
 
 ## Portfolio
 
-The project grid lives in `portfolio.html`. Add future screenshots to
-`portfolio-images/` and reference them from the corresponding project card.
-The live project links are already connected.
+The portfolio view is part of `index.html`; `portfolio.html` redirects to it.
+Add future screenshots to `portfolio-images/` and reference them from the
+corresponding project card in `index.html`. The live project links are already
+connected.
 
 ## Local preview
 
