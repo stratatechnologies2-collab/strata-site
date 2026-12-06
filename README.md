@@ -6,8 +6,8 @@ Static website for Strata Technologies.
 
 The portfolio view is part of `index.html`; `portfolio.html` redirects to it.
 Add future screenshots to `portfolio-images/` and reference them from the
-corresponding project card in `index.html`. The live project links are already
-connected.
+corresponding project card in `index.html`. Cards link to a deployed site when
+available, or to the project repository until one is published.
 
 ## Local preview
 
